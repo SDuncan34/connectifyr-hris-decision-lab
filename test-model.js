@@ -1,0 +1,12 @@
+const assert=require("node:assert/strict"), m=require("./model");
+assert.equal(m.rank(m.baseline)[0].name,"Workday Recruiting");
+assert.equal(m.rank(m.baseline)[0].score,8.375);
+assert.equal(m.rank([20,35,10,10,20,5])[0].name,"LeverTRM");
+assert.deepEqual(m.rank([0,0,0,0,0,0]),[]);
+assert.deepEqual(m.rank([0,-1,0,0,0,0]),[]);
+assert.deepEqual(m.rank([0,1]),[]);
+assert.equal(m.finance(35500,18000).roi,-17500/35500);
+assert.deepEqual(m.finance(0,100),{net:100,roi:null,gap:0});
+assert.deepEqual(m.finance(500,700),{net:200,roi:.4,gap:0});
+assert.equal(m.finance(-1,10),null);
+console.log("10 assertions passed");
